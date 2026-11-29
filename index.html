@@ -66,6 +66,12 @@ section{padding:clamp(80px,11vw,150px) var(--pad) 0}
 .hero .meta{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad) 20px;flex-wrap:wrap}
 .hero .roles{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:clamp(16px,1.5vw,20px);font-weight:400}
 .hero .roles span{white-space:nowrap}
+.hero .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;flex-basis:100%}
+.hero .quick a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:14px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s}
+.hero .quick a:hover{background:var(--orange);transform:translateY(-1px)}
+.hero .quick a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.hero .quick svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 .hero .roles span+span::before{content:"";display:inline-block;width:0;height:0;border-left:7px solid var(--orange);border-top:5px solid transparent;border-bottom:5px solid transparent;margin-right:22px;vertical-align:2px}
 .hero{--pw:clamp(220px,30vw,440px)}
 .hero .portrait{width:var(--pw)}
@@ -243,6 +249,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <div id="heroCut"></div>
     <div class="meta">
       <p class="roles" id="roles"></p>
+      <nav class="quick" id="quick" aria-label="My accounts"></nav>
     </div>
     <p class="where"><b id="countryCount">0</b>countries visited</p>
     <h1 class="big reveal"><span>Munther</span><span>Khalifa</span></h1>
@@ -434,6 +441,16 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* hero */
 $("#roles").innerHTML = SITE.roles.map(r => `<span>${esc(r)}</span>`).join("");
+/* quick links to each account, right in the hero */
+const ICONS = {
+  Instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/>',
+  TikTok: '<path d="M14 3.5v11a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 3.5c.4 2.6 2.3 4.3 5 4.5"/>',
+  YouTube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
+  Snapchat: '<path d="M12 3.5c2.9 0 4.8 2.1 4.8 4.9v2.3l1.9.6-1.5 1.2c.6 1.5 1.7 2.5 3 2.9-.9.8-2.2.8-3 1.3-.4.8-1.2 1.2-2.4 1-.9.9-1.7 1.4-2.8 1.4s-1.9-.5-2.8-1.4c-1.2.2-2-.2-2.4-1-.8-.5-2.1-.5-3-1.3 1.3-.4 2.4-1.4 3-2.9L5.3 11.3l1.9-.6V8.4c0-2.8 1.9-4.9 4.8-4.9z"/>'
+};
+$("#quick").innerHTML = SITE.socials.map(([n, h, u]) =>
+  `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)} ${esc(h)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>${esc(n)}</a>`).join("");
+
 const H = SITE.hero;
 if (H.video || H.photo) {
   $("#hero").classList.add("has-media"); $("#nav").classList.add("media");
