@@ -427,12 +427,14 @@ const SITE = {
 
   // Most-watched videos: views is the number shown, url opens the post.
   topVideos: [
+    { views: "8.1M", title: "Ever grabbed someone else's bag by mistake?", place: "Travel humour", platform: "Instagram", url: "https://www.instagram.com/reel/DTnh3kMjM-6/" },
     { views: "3.8M", title: "The trips you can't miss in Phuket", place: "Phuket, Thailand", platform: "TikTok", url: "https://www.tiktok.com/@m.kr197/video/7234233040044641538" },
+    { views: "2.1M", title: "What it costs to visit the Shaat glass viewpoint", place: "Oman", platform: "Instagram", url: "https://www.instagram.com/reel/Da28F1Sq_G2/" },
     { views: "2.1M", title: "How much I spent in one week", place: "Philippines", platform: "TikTok", url: "https://www.tiktok.com/@m.kr197/video/7202698739394301185" },
     { views: "1.8M", title: "A heartfelt prayer for everyone in need", place: "Philippines", platform: "TikTok", url: "https://www.tiktok.com/@m.kr197/video/7224501910391278849" },
+    { views: "1.6M", title: "Khareef camping in the Dhofar forests", place: "Dhofar, Oman, with Osama Al Ghailani", platform: "Instagram", url: "https://www.instagram.com/reel/Cu2MSv9KT-8/" },
     { views: "1.5M", title: "The strangest city in the world", place: "Chongqing, China", platform: "TikTok", url: "https://www.tiktok.com/@m.kr197/video/7496208063754456327" },
-    { views: "886K", title: "Sapa, the one place not to skip", place: "Northern Vietnam", platform: "TikTok", url: "https://www.tiktok.com/@m.kr197/video/7466447312517221640" },
-    { views: "723K", title: "The dream of the world's tallest man", place: "1 Billion Followers Summit", platform: "TikTok", url: "https://www.tiktok.com/@m.kr197/video/7594397759965334791" }
+    { views: "1.1M", title: "Every EV driver at a charging stop", place: "Electric cars", platform: "Instagram", url: "https://www.instagram.com/reel/DRh0R8NjGT6/" }
   ],
   // Travel photos: put the files in the img folder and add a line for each. place is the caption (can be "").
   photos: [
@@ -582,7 +584,7 @@ else {
   const num = v => parseFloat(v) * (/M/i.test(v) ? 1e6 : /K/i.test(v) ? 1e3 : 1);
   const total = tv.reduce((a, v) => a + num(v.views), 0);
   const tot = total >= 1e6 ? (Math.floor(total / 1e5) / 10) + "M" : Math.floor(total / 1e3) + "K";
-  $("#watchedIntro").textContent = `My ${tv.length} most-watched videos, ${tot} views between them. Tap one to watch it.`;
+  $("#watchedIntro").textContent = `My ${tv.length} most-watched videos across Instagram and TikTok, ${tot} views between them. Tap one to watch it.`;
   $("#topList").innerHTML = tv.map(v => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener"><span class="views">${esc(v.views)}<small>views</small></span><span class="t">${esc(v.title)}<span class="pl">${esc(v.place)}</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[v.platform] || ""}</svg>${esc(v.platform)}</span></a></li>`).join("");
 }
 
