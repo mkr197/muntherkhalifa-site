@@ -38,18 +38,18 @@ section{padding:clamp(80px,11vw,150px) var(--pad) 0}
 
 
 /* most watched: ranked rows, the view count is the hero */
-.top{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--ink)}
+.top{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
 .top li{border-bottom:1px solid var(--line)}
-.top a{display:grid;grid-template-columns:clamp(250px,28vw,410px) 1fr auto;gap:8px 40px;align-items:baseline;padding:26px 0;text-decoration:none}
-.top .views{white-space:nowrap;font-family:var(--d);font-weight:800;font-size:clamp(40px,5.6vw,76px);line-height:.9;letter-spacing:-.03em;transition:color .2s}
-.top .views small{font-size:.32em;font-weight:600;letter-spacing:0;margin-left:6px;color:var(--ink-2)}
-.top .t{font-size:clamp(17px,1.6vw,21px);font-weight:500;line-height:1.3}
-.top .pl{display:block;color:var(--ink-2);font-size:15px;font-weight:300;margin-top:4px}
+.top a{display:grid;grid-template-columns:clamp(170px,18vw,250px) 1fr auto;gap:4px 32px;align-items:baseline;padding:16px 0;text-decoration:none}
+.top .views{white-space:nowrap;font-family:var(--d);font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1;letter-spacing:-.03em;transition:color .2s}
+.top .views small{font-size:13px;font-weight:600;letter-spacing:0;margin-left:6px;color:var(--ink-2)}
+.top .t{font-size:clamp(15px,1.2vw,17px);font-weight:500;line-height:1.3}
+.top .pl{display:block;color:var(--ink-2);font-size:13.5px;font-weight:300;margin-top:4px}
 .top .src{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);white-space:nowrap}
 .top .src svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .top a:hover .views,.top a:focus-visible .views{color:var(--orange)}
 .top a:hover .src,.top a:focus-visible .src{color:var(--ink)}
-@media (max-width:700px){.top a{grid-template-columns:1fr auto;padding:22px 0}.top .views{grid-column:1/-1}}
+@media (max-width:700px){.top a{grid-template-columns:1fr auto;padding:14px 0}.top .views{grid-column:1/-1}}
 
 /* image slots: real photo when src is set, otherwise a sand frame with its caption */
 .shot{position:relative;background:var(--sand);overflow:hidden}
