@@ -711,7 +711,10 @@ nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => 
       const dir = +b.dataset.dir, shift = (vh - r.top) * 0.35; b.style.transform = `translate3d(${dir < 0 ? -shift : shift - b.scrollWidth / 2}px,0,0)`; });
     if (panel) { const r = panel.getBoundingClientRect(); const k = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
       panel.style.setProperty("--cx", ((1 - k) * Math.min(64, innerWidth * .05)).toFixed(1) + "px"); panel.style.setProperty("--cr", ((1 - k) * 36).toFixed(1) + "px"); }
-    if (y < vh * 1.4) { if (cut) cut.style.transform = `translate3d(0,${y * 0.12}px,0) scale(${1 - Math.min(y / vh, 1) * .06})`; }
+    if (y < vh * 1.4) {
+      const k = Math.min(y / vh, 1), cap = Math.min(110, innerWidth * .09), [n1, n2] = h1.children;
+      if (n1 && n2) { n1.style.translate = `${(k * cap).toFixed(1)}px 0`; n2.style.translate = `${(k * cap * .45).toFixed(1)}px 0`; }
+      if (cut) cut.style.transform = `translate3d(0,${y * 0.12}px,0) scale(${1 - Math.min(y / vh, 1) * .06})`; }
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); frame();
