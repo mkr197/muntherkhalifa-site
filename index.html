@@ -711,7 +711,7 @@ nav.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => 
       const dir = +b.dataset.dir, shift = (vh - r.top) * 0.35; b.style.transform = `translate3d(${dir < 0 ? -shift : shift - b.scrollWidth / 2}px,0,0)`; });
     if (panel) { const r = panel.getBoundingClientRect(); const k = Math.max(0, Math.min(1, (vh - r.top) / (vh * .75)));
       panel.style.setProperty("--cx", ((1 - k) * Math.min(64, innerWidth * .05)).toFixed(1) + "px"); panel.style.setProperty("--cr", ((1 - k) * 36).toFixed(1) + "px"); }
-    if (y < vh * 1.4) { h1.style.transform = `translate3d(0,${y * 0.32}px,0)`; h1.style.opacity = Math.max(0, 1 - y / (vh * .9)).toFixed(3); if (cut) cut.style.transform = `translate3d(0,${y * 0.12}px,0) scale(${1 - Math.min(y / vh, 1) * .06})`; }
+    if (y < vh * 1.4) { if (cut) cut.style.transform = `translate3d(0,${y * 0.12}px,0) scale(${1 - Math.min(y / vh, 1) * .06})`; }
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); frame();
