@@ -277,7 +277,13 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .brands{flex-direction:column;align-items:flex-start;gap:18px}
   .brands .marquee{width:100%}
   .map-legend{flex-wrap:wrap;gap:8px 20px}
-  .contact-row{gap:24px 36px}
+  .contact{margin-top:44px;padding-top:30px;padding-bottom:22px}
+  .contact h2.big{font-size:17px}
+  .contact-row{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:14px;padding-top:14px}
+  .contact-row div:first-child{grid-column:1/-1}
+  .contact-row div{font-size:10.5px;line-height:1.4}
+  .contact-row a{font-size:13px;margin-top:1px}
+  footer{padding:16px var(--pad);font-size:12px}
 }
 </style>
 <script>document.documentElement.classList.add("js")</script>
